@@ -683,3 +683,71 @@ body {
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Featured event card treatment */
+.event-card { padding: 0; overflow: hidden; }
+.event-cover {
+    position: relative;
+    min-height: 148px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, #6558e8, #9b8cf5);
+}
+.event-cover::before, .event-cover::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+}
+.event-cover::before { width: 190px; height: 190px; right: -42px; top: -95px; }
+.event-cover::after { width: 130px; height: 130px; left: -45px; bottom: -78px; }
+.cover-tech { background: linear-gradient(135deg, #5144d6, #8a7bf1); }
+.cover-business { background: linear-gradient(135deg, #d66d58, #f3a17e); }
+.cover-education { background: linear-gradient(135deg, #167e83, #50b9ae); }
+.cover-community { background: linear-gradient(135deg, #315b9d, #72a5dc); }
+.event-cover-label {
+    position: absolute;
+    z-index: 1;
+    top: 16px;
+    left: 18px;
+    color: rgba(255,255,255,.82);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.event-cover-icon {
+    color: rgba(255,255,255,.92);
+    font-size: 64px;
+    font-weight: 300;
+    line-height: 1;
+    text-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+.event-date-card {
+    position: absolute;
+    z-index: 1;
+    right: 16px;
+    bottom: 14px;
+    display: flex;
+    min-width: 48px;
+    flex-direction: column;
+    align-items: center;
+    padding: 7px 9px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 10px;
+    color: #292447;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 5px 16px rgba(0,0,0,.1);
+}
+.event-date-card strong { font-size: 20px; line-height: 1.1; }
+.event-date-card span { font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.event-card-body { padding: 20px 22px 22px; }
+.event-time { color: var(--muted); font-size: 11px; font-weight: 700; }
+.event-card h2 { min-height: 44px; }
+.event-meta { border-top: 0; margin: 10px 0 14px; padding: 0; }
+.meta-icon { color: var(--brand); font-size: 17px; vertical-align: -1px; }
+.event-card .button { display: flex; align-items: center; justify-content: center; gap: 8px; }
