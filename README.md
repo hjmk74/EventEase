@@ -18,6 +18,29 @@ EventEase is a course project focused on building an interactive event managemen
 
 The interface uses a refreshed visual identity with responsive layouts, event category cards, clear registration states and an easy-to-scan attendance table.
 
+##  Screenshots
+
+Explore the main EventEase experience:
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Home</strong><br />
+      <img src="docs/images/eventease-home-showcase.png" alt="EventEase home page" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Event Registration</strong><br />
+      <img src="docs/images/eventease-register-showcase.png" alt="EventEase event registration page" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <strong>Attendance Dashboard</strong><br />
+      <img src="docs/images/eventease-attendance-showcase.png" alt="EventEase attendance dashboard" width="100%" />
+    </td>
+  </tr>
+</table>
+
 ##  Features
 
 - **Event discovery** — Browse upcoming events with category, date, location and capacity information.
