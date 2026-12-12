@@ -12,13 +12,13 @@ A Blazor event management application built with **C# and .NET 8**. EventEase br
 
 ---
 
-## ✨ Overview
+##  Overview
 
 EventEase is a course project focused on building an interactive event management experience. Visitors can explore upcoming events, register with their contact details, and review attendee check-ins through an attendance dashboard.
 
 The interface uses a refreshed visual identity with responsive layouts, event category cards, clear registration states and an easy-to-scan attendance table.
 
-## 📌 Features
+##  Features
 
 - **Event discovery** — Browse upcoming events with category, date, location and capacity information.
 - **Event registration** — Register for an event using a validated form.
@@ -28,7 +28,7 @@ The interface uses a refreshed visual identity with responsive layouts, event ca
 - **Attendance summary** — View registered, present, not-arrived and attendance-rate figures.
 - **Responsive interface** — Layouts designed for desktop, tablet and mobile screens.
 
-## 🧰 Tech Stack
+##  Tech Stack
 
 | Area | Technology |
 | --- | --- |
@@ -40,7 +40,7 @@ The interface uses a refreshed visual identity with responsive layouts, event ca
 | Validation | Data Annotations and Blazor EditForm |
 | State and services | Dependency Injection, scoped services |
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -75,7 +75,7 @@ The interface uses a refreshed visual identity with responsive layouts, event ca
 
 5. Open the local URL shown in the terminal.
 
-## 🗂 Project Structure
+##  Project Structure
 
 ```text
 EventEase/
@@ -103,7 +103,7 @@ EventEase/
 └── EventEase.csproj
 ```
 
-## 🧭 Application Pages
+##  Application Pages
 
 | Page | Route | Purpose |
 | --- | --- | --- |
@@ -112,13 +112,13 @@ EventEase/
 | Event registration | `/register/{EventId}` | Open registration with an event preselected |
 | Attendance | `/attendance` | Search guests and manage check-ins |
 
-## 📝 Project Notes
+##  Project Notes
 
 - This is a learning/demo project. Events, registrations and attendance are held in in-memory services; there is no database or persistent storage.
 - Data is not intended to survive an application restart. The app is not configured as a production event-booking service.
 - The application uses Blazor Interactive Server, so it requires an ASP.NET Core server to run. It cannot be hosted as a static site on GitHub Pages without changing the application architecture.
 
-## 🤝 Development
+##  Development
 
 GitHub Copilot was used as a development aid for selected tasks, including component work, routing, validation and debugging. The code was reviewed and adapted during implementation.
 
