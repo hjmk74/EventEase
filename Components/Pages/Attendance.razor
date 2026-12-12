@@ -13,7 +13,7 @@
 <div class="toolbar panel">
     <div class="field compact-field">
         <label for="event-filter">Event</label>
-        <InputSelect id="event-filter" class="input" @bind-Value="selectedEventId">
+        <InputSelect id="event-filter" class="input" @bind-Value="selectedEventId" @bind-Value:after="LoadRecords">
             <option value="0">Choose an event</option>
             @foreach (Event ev in Events.GetAll())
             {
@@ -144,11 +144,6 @@ else
 
             return records.Count(r => r.IsPresent) * 100 / records.Count;
         }
-    }
-
-    protected override void OnParametersSet()
-    {
-        LoadRecords();
     }
 
     private void LoadRecords()
