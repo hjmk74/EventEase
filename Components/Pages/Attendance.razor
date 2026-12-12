@@ -4,15 +4,15 @@
 
 <PageTitle>Attendance - EventEase</PageTitle>
 
-<div class="page-intro">
-    <p class="eyebrow">ATTENDANCE</p>
-    <h1>Attendance tracker</h1>
-    <p class="muted">Select an event to see the registered attendees.</p>
+<div class="page-intro attendance-intro">
+    <p class="eyebrow">EVENT OVERVIEW</p>
+    <h1>Every guest, <span>in the loop.</span></h1>
+    <p class="muted">Keep track of registrations and check-ins, all in one place.</p>
 </div>
 
-<div class="toolbar panel">
+<div class="toolbar panel attendance-toolbar">
     <div class="field compact-field">
-        <label for="event-filter">Event</label>
+        <label for="event-filter">SELECT EVENT</label>
         <InputSelect id="event-filter" class="input" @bind-Value="selectedEventId" @bind-Value:after="LoadRecords">
             <option value="0">Choose an event</option>
             @foreach (Event ev in Events.GetAll())
@@ -23,85 +23,110 @@
     </div>
 
     <div class="search-box">
-        <label for="search">Search</label>
-        <input id="search" class="input" @bind="searchTerm" @bind:event="oninput" placeholder="Name or email" />
+        <label for="search">FIND AN ATTENDEE</label>
+        <input id="search" class="input" @bind="searchTerm" @bind:event="oninput" placeholder="Search by name or email..." />
     </div>
 </div>
 
 @if (selectedEventId == 0)
 {
-    <div class="empty-state panel">
+    <div class="empty-state panel attendance-empty">
+        <div class="empty-illustration" aria-hidden="true">✳</div>
+        <p class="eyebrow">LET’S GET STARTED</p>
         <h2>Select an event</h2>
-        <p class="muted">The registered people will appear here.</p>
+        <p class="muted">Choose an event above to see its guest list and attendance progress.</p>
     </div>
 }
 else
 {
-    <div class="stats-grid">
+    <div class="attendance-summary">
+        <div class="attendance-summary-copy">
+            <p class="eyebrow">LIVE EVENT SNAPSHOT</p>
+            <h2>@(Events.GetById(selectedEventId)?.Title ?? "Event attendance")</h2>
+            <p class="muted">A quick look at your guest check-ins.</p>
+        </div>
+        <span class="summary-status"><span></span> TRACKING</span>
+    </div>
+
+    <div class="stats-grid attendance-stats">
         <div class="stat-card">
-            <span>Registered</span>
+            <span class="stat-label"><i class="stat-dot dot-purple"></i> REGISTERED</span>
             <strong>@records.Count</strong>
+            <small>Total guests</small>
         </div>
         <div class="stat-card">
-            <span>Present</span>
+            <span class="stat-label"><i class="stat-dot dot-green"></i> PRESENT</span>
             <strong>@records.Count(r => r.IsPresent)</strong>
+            <small>Checked in</small>
         </div>
         <div class="stat-card">
-            <span>Not arrived</span>
+            <span class="stat-label"><i class="stat-dot dot-orange"></i> NOT ARRIVED</span>
             <strong>@records.Count(r => !r.IsPresent)</strong>
+            <small>Still expected</small>
         </div>
-        <div class="stat-card">
-            <span>Rate</span>
-            <strong>@AttendanceRate%</strong>
+        <div class="stat-card rate-stat">
+            <span class="stat-label">ATTENDANCE RATE</span>
+            <strong>@AttendanceRate<span class="stat-percent">%</span></strong>
+            <small>Of all registrations</small>
         </div>
     </div>
 
-    <section class="panel table-panel">
-        <div class="table-heading">
+    <section class="panel table-panel attendance-table-panel">
+        <div class="table-heading attendance-table-heading">
             <div>
+                <p class="eyebrow">GUEST MANAGEMENT</p>
                 <h2>Guest list</h2>
-                <p class="muted">@filteredRecords.Count() people</p>
+                <p class="muted">@filteredRecords.Count() matching guests</p>
             </div>
+            <span class="guest-count">@records.Count total</span>
         </div>
 
         @if (records.Count == 0)
         {
-            <div class="empty-inline">No one has registered yet.</div>
+            <div class="empty-inline">No one has registered for this event yet.</div>
+        }
+        else if (!filteredRecords.Any())
+        {
+            <div class="empty-inline">No attendees match your search. Try another name or email.</div>
         }
         else
         {
             <div class="table-wrap">
-                <table>
+                <table class="attendance-table">
                     <thead>
                         <tr>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Registered</th>
-                            <th>Status</th>
-                            <th>Check in</th>
+                            <th>ATTENDEE</th>
+                            <th>EMAIL ADDRESS</th>
+                            <th>REGISTERED ON</th>
+                            <th>STATUS</th>
+                            <th>CHECK IN</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (AttendanceRow record in filteredRecords)
                         {
                             <tr>
-                                <td class="name-cell">@record.AttendeeName</td>
-                                <td>@record.Email</td>
+                                <td class="name-cell"><span class="attendee-avatar">@GetInitials(record.AttendeeName)</span>@record.AttendeeName</td>
+                                <td class="email-cell">@record.Email</td>
                                 <td>@record.RegisteredAt.ToString("MMM dd, yyyy")</td>
                                 <td>
                                     @if (record.IsPresent)
                                     {
-                                        <span class="status-pill status-present">Present</span>
+                                        <span class="status-pill status-present"><span>✓</span> Present</span>
                                     }
                                     else
                                     {
-                                        <span class="status-pill status-pending">Not arrived</span>
+                                        <span class="status-pill status-pending"><span>•</span> Not arrived</span>
                                     }
                                 </td>
                                 <td>
-                                    <input type="checkbox"
-                                           checked="@record.IsPresent"
-                                           @onchange="e => ToggleAttendance(record.RegistrationId, e)" />
+                                    <label class="checkin-control">
+                                        <input type="checkbox"
+                                               checked="@record.IsPresent"
+                                               aria-label="Mark @record.AttendeeName as present"
+                                               @onchange="e => ToggleAttendance(record.RegistrationId, e)" />
+                                        <span class="checkin-track"></span>
+                                    </label>
                                 </td>
                             </tr>
                         }
@@ -144,6 +169,13 @@ else
 
             return records.Count(r => r.IsPresent) * 100 / records.Count;
         }
+    }
+
+    private static string GetInitials(string name)
+    {
+        return string.Join("", name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(part => char.ToUpperInvariant(part[0])));
     }
 
     private void LoadRecords()
