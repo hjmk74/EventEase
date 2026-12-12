@@ -2,20 +2,68 @@
 
 <div class="app-shell">
     <header class="topbar">
-        <a class="brand" href="/">EventEase</a>
+        <div class="topbar-inner">
+            <a class="brand" href="/" aria-label="EventEase home">
+                <span class="brand-mark" aria-hidden="true">✳</span>
+                <span class="brand-copy">
+                    <strong>EventEase</strong>
+                    <small>Make every moment count</small>
+                </span>
+            </a>
 
-        <nav>
-            <NavLink href="/" Match="NavLinkMatch.All">Events</NavLink>
-            <NavLink href="/register">Register</NavLink>
-            <NavLink href="/attendance">Attendance</NavLink>
-        </nav>
+            <nav class="main-nav" aria-label="Main navigation">
+                <NavLink href="/" Match="NavLinkMatch.All">
+                    <span class="nav-icon" aria-hidden="true">⌂</span>
+                    <span>Events</span>
+                </NavLink>
+                <NavLink href="/register">
+                    <span class="nav-icon" aria-hidden="true">＋</span>
+                    <span>Register</span>
+                </NavLink>
+                <NavLink href="/attendance">
+                    <span class="nav-icon" aria-hidden="true">✓</span>
+                    <span>Attendance</span>
+                </NavLink>
+            </nav>
+
+            <a class="topbar-action" href="/register">Get started <span aria-hidden="true">→</span></a>
+        </div>
     </header>
 
     <main class="main-content">
         @Body
     </main>
 
-    <footer class="footer">
-        EventEase - Simple event management app
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand-block">
+                <a class="brand footer-brand" href="/">
+                    <span class="brand-mark" aria-hidden="true">✳</span>
+                    <span class="brand-copy">
+                        <strong>EventEase</strong>
+                        <small>Make every moment count</small>
+                    </span>
+                </a>
+                <p>Discover events, connect with people and make your next experience memorable.</p>
+            </div>
+
+            <div class="footer-links">
+                <span class="footer-label">EXPLORE</span>
+                <a href="/">Upcoming events</a>
+                <a href="/register">Register for an event</a>
+                <a href="/attendance">Attendance</a>
+            </div>
+
+            <div class="footer-note">
+                <span class="footer-label">A GOOD PLACE TO START</span>
+                <strong>Your next experience is waiting.</strong>
+                <a href="/register">Find an event <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 EventEase. Built for learning and great experiences.</span>
+            <a href="/">Back to top ↑</a>
+        </div>
     </footer>
 </div>
