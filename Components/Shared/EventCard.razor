@@ -1,45 +1,64 @@
 <article class="event-card">
-    <div class="event-card-top">
-        <span class="category-pill">@EventItem.Category</span>
-        <span class="event-date">@EventItem.Date.ToString("MMM dd")</span>
+    <div class="event-cover @CategoryClass">
+        <span class="event-cover-label">@EventItem.Category</span>
+        <span class="event-cover-icon" aria-hidden="true">@CategoryIcon</span>
+        <span class="event-date-card">
+            <strong>@EventItem.Date.ToString("dd")</strong>
+            <span>@EventItem.Date.ToString("MMM")</span>
+        </span>
     </div>
 
-    <h2>@EventItem.Title</h2>
-    <p class="muted">@EventItem.Description</p>
+    <div class="event-card-body">
+        <div class="event-card-top">
+            <span class="category-pill">@EventItem.Category</span>
+            <span class="event-time">@EventItem.Date.ToString("h:mm tt")</span>
+        </div>
 
-    <div class="event-meta">
-        <span>Location: @EventItem.Location</span>
-        <span>Time: @EventItem.Date.ToString("h:mm tt")</span>
+        <h2>@EventItem.Title</h2>
+        <p class="muted">@EventItem.Description</p>
+
+        <div class="event-meta">
+            <span><span class="meta-icon" aria-hidden="true">⌖</span> @EventItem.Location</span>
+        </div>
+
+        <div class="capacity-row">
+            <span>@EventItem.RegisteredCount / @EventItem.Capacity registered</span>
+            <span>@Math.Max(0, EventItem.Capacity - EventItem.RegisteredCount) spots left</span>
+        </div>
+
+        <div class="progress-track" role="progressbar"
+             aria-label="Event registration capacity"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="@ProgressPercent">
+            <div class="progress-fill" style="width:@ProgressPercent%"></div>
+        </div>
+
+        <a class="button button-outline full-width" href="/register/@EventItem.Id">
+            Explore event <span aria-hidden="true">→</span>
+        </a>
     </div>
-
-    <div class="capacity-row">
-        <span>@EventItem.RegisteredCount / @EventItem.Capacity registered</span>
-        <span>@(EventItem.Capacity - EventItem.RegisteredCount) spots left</span>
-    </div>
-
-    <div class="progress-track">
-        <div class="progress-fill" style="width:@ProgressPercent%"></div>
-    </div>
-
-    <a class="button button-outline full-width" href="/register/@EventItem.Id">
-        Register
-    </a>
 </article>
 
 @code {
     [Parameter]
     public Event EventItem { get; set; } = new Event();
 
-    private int ProgressPercent
-    {
-        get
-        {
-            if (EventItem.Capacity == 0)
-            {
-                return 0;
-            }
+    private int ProgressPercent => EventItem.Capacity <= 0
+        ? 0
+        : Math.Clamp(EventItem.RegisteredCount * 100 / EventItem.Capacity, 0, 100);
 
-            return EventItem.RegisteredCount * 100 / EventItem.Capacity;
-        }
-    }
+    private string CategoryClass => EventItem.Category.ToLowerInvariant() switch
+    {
+        "technology" => "cover-tech",
+        "business" => "cover-business",
+        "education" => "cover-education",
+        _ => "cover-community"
+    };
+
+    private string CategoryIcon => EventItem.Category.ToLowerInvariant() switch
+    {
+        "technology" => "✳",
+        "business" => "↗",
+        "education" => "▤",
+        _ => "✦"
+    };
 }
